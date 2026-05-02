@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniMind Nano — ИИ-ассистент для браузера</title>
+    <style>
+        :root {
+            --bg: #0F1117; --bg2: #1A1D27; --surface: #252836;
+            --text: #EAECF0; --text2: #9BA1B0;
+            --accent-orange: #FF6B35; --accent-cyan: #00B4D8; --accent-green: #06D6A0;
+            --radius: 12px; --max-width: 800px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg); color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 40px 20px; }
+        h1, h2, h3 { font-weight: 600; letter-spacing: -0.5px; }
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 0.5rem;
+        }
+        h2 { font-size: 2rem; margin-bottom: 2rem; position: relative; display: inline-block; }
+        h2::after {
+            content: ''; position: absolute; bottom: -8px; left: 0;
+            width: 40px; height: 3px; background: var(--accent-cyan); border-radius: 2px;
+        }
+        .hero { min-height: 100vh; display: flex; align-items: center; text-align: center; }
+        .hero .subtitle { font-size: 1.2rem; color: var(--text2); max-width: 500px; margin: 0 auto 2rem; }
+        .btn {
+            display: inline-block; padding: 14px 32px; border-radius: 8px;
+            background: var(--surface); border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text); font-size: 1rem; text-decoration: none;
+            transition: all 0.2s; cursor: pointer;
+        }
+        .btn:hover { background: #2D3140; border-color: var(--accent-cyan); box-shadow: 0 0 12px rgba(0,180,216,0.2); }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), #0a8fa0);
+            border: none; color: #fff; font-weight: 600;
+        }
+        .btn-primary:hover { box-shadow: 0 0 20px rgba(0,180,216,0.4); }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin: 3rem 0; }
+        .card {
+            background: var(--bg2); border: 1px solid rgba(255,255,255,0.05);
+            border-radius: var(--radius); padding: 28px 24px; transition: border-color 0.2s;
+        }
+        .card:hover { border-color: rgba(255,255,255,0.12); }
+        .card .icon { font-size: 2rem; margin-bottom: 1rem; }
+        .card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .card p { color: var(--text2); font-size: 0.95rem; }
+        .instruction { display: flex; flex-direction: column; gap: 2rem; margin-bottom: 3rem; }
+        .instruction-step { display: flex; gap: 18px; align-items: flex-start; }
+        .step-number {
+            background: var(--surface); color: var(--accent-cyan); width: 36px; height: 36px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; flex-shrink: 0; font-size: 1.1rem;
+        }
+        .step-content strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+        .step-content p { color: var(--text2); font-size: 0.95rem; }
+        code {
+            background: var(--surface); padding: 2px 6px; border-radius: 4px;
+            font-family: 'Fira Code', monospace; font-size: 0.9em;
+        }
+        .privacy-note {
+            background: var(--bg2); border-radius: var(--radius); padding: 20px;
+            margin: 2rem 0; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .privacy-note .icon { font-size: 1.8rem; }
+        .footer { text-align: center; color: var(--text2); font-size: 0.9rem; padding: 2rem; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 4rem; }
+        @media (max-width: 600px) { h1 { font-size: 2.2rem; } .container { padding: 20px 16px; } }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>OmniMind Nano</h1>
+            <p class="subtitle">Личный ИИ-ассистент, который живёт в боковой панели вашего браузера и помогает принимать лучшие решения</p>
+            <a href="#download" class="btn btn-primary">Скачать расширение</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2>Что он умеет</h2>
+        <div class="features">
+            <div class="card">
+                <div class="icon">✈️</div>
+                <h3>Авиабилеты</h3>
+                <p>Анализирует рейс, предупреждает о коротких пересадках, платном багаже, старом самолёте. Может сравнить цены с вашей историей и предложить лучший вариант из всей выдачи.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🍲</div>
+                <h3>Рецепты</h3>
+                <p>Масштабирует ингредиенты на нужное количество порций, переводит унции в граммы, чашки в миллилитры. В один клик сохраняет список покупок.</p>
+            </div>
+            <div class="card">
+                <div class="icon">💼</div>
+                <h3>Вакансии</h3>
+                <p>Пишет персонализированное сопроводительное письмо на основе вашего резюме. Сравнивает требования вакансии с вашими навыками и подсвечивает пробелы.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Как установить (за 2 минуты)</h2>
+        <div class="instruction">
+            <div class="instruction-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <strong>Скачайте ZIP-архив</strong>
+                    <p>Нажмите кнопку ниже и сохраните файл <code>omnimind-nano.zip</code>.</p>
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <strong>Распакуйте архив</strong>
+                    <p>Щёлкните по файлу правой кнопкой мыши → «Извлечь всё» (Windows) или дважды кликните (macOS). Получится папка с файлами расширения.</p>
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <strong>Откройте страницу расширений Chrome</strong>
+                    <p>Введите в адресной строке <code>chrome://extensions</code> и нажмите Enter.</p>
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <strong>Включите «Режим разработчика»</strong>
+                    <p>В правом верхнем углу страницы переключите тумблер.</p>
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <strong>Загрузите расширение</strong>
+                    <p>Нажмите «Загрузить распакованное расширение», выберите папку, которую распаковали на шаге 2, и подтвердите.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="privacy-note">
+            <div class="icon">🔒</div>
+            <div>
+                <strong>Ваши данные остаются при вас</strong><br>
+                OmniMind Nano использует встроенную в Chrome нейросеть Gemini Nano. Вся обработка происходит на вашем устройстве — текст страниц, резюме, история цен никогда не покидают компьютер. Никаких API-ключей и облачных сервисов.
+            </div>
+        </div>
+
+        <div id="download" style="text-align: center; margin: 3rem 0;">
+            <a href="omnimind-nano.zip" class="btn btn-primary" download style="font-size: 1.2rem; padding: 18px 40px;">Скачать расширение (ZIP)</a>
+            <p style="color: var(--text2); margin-top: 10px;">Бесплатно, без рекламы, без регистрации</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        OmniMind Nano — свободное расширение. Без рекламы. Без сбора данных.
+    </footer>
+</body>
+</html>
